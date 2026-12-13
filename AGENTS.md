@@ -12,13 +12,13 @@
 
 ## Magpie 上游
 
-Magpie 一天自动更新多次，插件 API 以已安装版本的仓库原文为准，版本号用 `npm run status` 输出的 `magpie`：
+插件 API 以已安装版本的仓库原文为准。用 `npm run status` 返回的 `magpie` 版本取原文。
 
 ```powershell
 gh api -H 'Accept: application/vnd.github.raw' "repos/yetone/magpie/contents/<路径>?ref=v<版本>"
 ```
 
-取回后用 `rg -n` 定位，只读相关段落。usemagpie.ai 的文档页经 WebFetch 要等几分钟，拿到的还是改写摘要。常用路径：`docs/reference.md`（manifest 与 CLI）、`docs/subsystems/plugin-runtime.md`（plugin host 与 panels）、`docs/subsystems/gui-shell.md`、`internal/gui/pluginpage.go`（面板 frame 与 CSP）、`internal/cli/plugins_cli.go`（`plugin options` 与 host 重启）。
+用 `rg -n` 定位，只读相关段落。查 manifest 与 CLI 读 `docs/reference.md`，查宿主与面板读 `docs/subsystems/plugin-runtime.md`、`docs/subsystems/gui-shell.md`，查 frame 和 CSP 读 `internal/gui/pluginpage.go`，查 `plugin options` 和宿主重启读 `internal/cli/plugins_cli.go`。
 
 ## 技术栈与目录
 
